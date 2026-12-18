@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN" data-silverwing-preview data-scene="Astra">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>龙吟 · ModelSky</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#05060a;color:#f7f4ff;overflow:hidden;font:15px system-ui,"Microsoft YaHei",sans-serif}
+header,main,footer{position:fixed;z-index:2147483647;left:5vw;right:5vw;display:flex;align-items:center;justify-content:space-between}
+header{top:5vh;font-size:14px;letter-spacing:.25em}main{top:36vh;display:block;pointer-events:none;text-shadow:0 2px 25px #0006}footer{bottom:6vh;justify-content:center;gap:6px}h1{font:500 clamp(46px,6.6vw,124px) 'STSong','SimSun',serif;margin:13px 0 25px}small{font:14px Georgia;letter-spacing:.38em}p{font-size:clamp(12px,1.15vw,21px);letter-spacing:.13em}
+button{font:inherit;letter-spacing:.06em;cursor:pointer;color:white;border-radius:24px;padding:9px clamp(10px,1.7vw,32px);border:1px solid #fff2;background:#14172b8a;backdrop-filter:blur(12px)}
+button:hover{background:#ffffff32}button[aria-pressed=true]{background:#f4f1fa;color:#222338}
+@media(max-aspect-ratio:1/1){main{top:11vh}p{margin:0}h1{margin:6px 0}footer{font-size:12px}button{padding:8px 10px}}
+</style>
+<header><span>✧　龙吟　/　MODELSKY</span><button id="pause">暂停</button></header>
+<main><small></small><h1></h1><p></p></main><footer></footer>
+<script>
+/*SCRIPT*/
+</script>
+<script>
+const art=/*ART*/;
+for(const [key,src] of Object.entries(art))document.getElementById('model-sky').dispatchEvent(new CustomEvent('modelsky-art',{detail:{key,src}}));
+const scenes=[['Astra','群星','向星河深处飞去'],['Sol','太阳','银翼展开，日轮为冕'],['Terra','大地','掠过山林与晨雾'],['Luna','月夜','倚月，听风'],['Aurora','极光','眼底有星河流转']];
+let index=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function display(n){
+ index=(n+5)%5;const [key,title,desc]=scenes[index];document.documentElement.dataset.scene=key;window.dispatchEvent(new Event('scene'));
+ document.querySelector('main small').textContent='0'+(index+1)+'　/　'+key.toUpperCase();
+ document.querySelector('h1').textContent=title;document.querySelector('p').textContent=desc;
+ document.querySelectorAll('footer button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index))
+}
+scenes.forEach(([key,title],i)=>{const button=document.createElement('button');button.textContent=title;button.onclick=()=>display(i);document.querySelector('footer').append(button)});
+function update(){document.getElementById('pause').textContent=paused?'播放':'暂停'}
+document.getElementById('pause').onclick=()=>document.dispatchEvent(new KeyboardEvent('keydown',{ctrlKey:true,altKey:true,code:'KeyJ'}));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')display(index-1);if(e.key==='ArrowRight')display(index+1);if(!e.repeat&&e.ctrlKey&&e.altKey&&e.code==='KeyJ'){paused=!paused;update()}});
+display(0);update()
+</script></html>
